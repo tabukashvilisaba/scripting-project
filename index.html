@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KIU — Your Future Starts Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:       #0a1628;
+      --navy2:      #112240;
+      --gold:       #c9a84c;
+      --gold2:      #e8c96e;
+      --white:      #ffffff;
+      --off:        #f8f6f1;
+      --gray:       #6b7280;
+      --light:      #e5e7eb;
+      --radius:     12px;
+      --shadow:     0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg:  0 12px 48px rgba(0,0,0,0.16);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--navy); line-height: 1.6; font-size: 16px; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    @keyframes riseUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideFromRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes growLine { from { width: 0; opacity: 0; } to { width: 60px; opacity: 1; } }
+    @keyframes pillAppear { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+    @keyframes cardRise { from { opacity: 0; transform: translateY(32px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fadeCount { 0% { opacity: 0; transform: translateY(12px); } 60% { opacity: 1; transform: translateY(-3px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes breathe { 0%, 100% { box-shadow: 0 4px 16px rgba(201,168,76,0.35); } 50% { box-shadow: 0 8px 32px rgba(201,168,76,0.6); } }
+    /* NAVBAR */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201, 168, 76, 0.2); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 900; color: var(--gold); letter-spacing: 0.04em; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 400; letter-spacing: 0.02em; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--gold); }
+    .btn-nav { background: var(--gold) !important; color: var(--navy) !important; padding: 0.5rem 1.25rem; border-radius: 6px; font-weight: 500 !important; transition: background var(--transition), transform var(--transition) !important; animation: breathe 3s ease-in-out infinite; }
+    .btn-nav:hover { background: var(--gold2) !important; transform: translateY(-1px); }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+    /* HERO */
+    .hero-wrap { background: var(--navy); min-height: 100vh; }
+    .hero { max-width: 1200px; margin: 0 auto; padding: 100px 2rem 5rem; display: flex; align-items: center; gap: 4rem; min-height: 100vh; }
+    .hero-content { flex: 1; }
+    .hero-tag { display: inline-block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,168,76,0.4); padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.5rem; animation: pillAppear 0.6s ease both; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 1.5rem; animation: riseUp 0.9s 0.15s ease both; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.65); max-width: 480px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; animation: riseUp 0.9s 0.3s ease both; }
+    .hero-ctas { display: flex; gap: 1rem; margin-bottom: 3.5rem; animation: riseUp 0.9s 0.45s ease both; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 0.85rem 2rem; border-radius: 8px; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); box-shadow: 0 4px 16px rgba(201,168,76,0.35); display: inline-block; }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.45); }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85); padding: 0.85rem 2rem; border-radius: 8px; font-weight: 400; font-size: 0.95rem; transition: border-color var(--transition), color var(--transition), transform var(--transition); }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 2.5rem; animation: fadeCount 1s 0.7s ease both; }
+    .stat { display: flex; flex-direction: column; }
+    .stat strong { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--gold); font-weight: 700; line-height: 1; }
+    .stat span { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.25rem; }
+    .hero-visual { flex: 1; animation: slideFromRight 1s 0.3s ease both; }
+    .hero-visual img { width: 100%; height: 420px; object-fit: cover; border-radius: 16px; }
+
+    /* SECTION HEADER */
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header.light h2 { color: var(--white); }
+    .section-header.light p  { color: rgba(255,255,255,0.65); }
+    .section-tag { display: inline-block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; animation: pillAppear 0.5s ease both; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 0.75rem; }
+    .section-header p { color: var(--gray); font-size: 1.05rem; font-weight: 300; max-width: 520px; margin: 0 auto; }
+    .section-header::after { content: ''; display: block; height: 2px; background: var(--gold); margin: 1rem auto 0; border-radius: 2px; animation: growLine 0.8s 0.3s ease both; }
+
+    /* WHY KIU */
+    .why { padding: 6rem 0; background: var(--off); }
+    .cards-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+    .card { flex: 1 1 calc(33.333% - 1rem); background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition); border: 1px solid var(--light); animation: cardRise 0.6s ease both; }
+    .card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lg); }
+    .card-icon { font-size: 2.25rem; margin-bottom: 1rem; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--navy); }
+    .card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; font-weight: 300; }
+
+    /* GALLERY */
+    .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 6px; overflow: hidden; }
+    .gallery-item { overflow: hidden; position: relative; }
+    .gallery-item.large { grid-row: span 2; }
+    .gallery-item.wide  { grid-column: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .img-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, var(--navy2), #1e3a5f); display: flex; align-items: center; justify-content: center; }
+    .img-placeholder span { color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+
+    /* SLIDER — CSS only via radio hack */
+    .slider-radio { display: none; }
+    .css-slider { position: relative; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .css-slides { display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    .css-slide { min-width: 100%; position: relative; flex-shrink: 0; }
+    .css-slide img { width: 100%; height: 500px; object-fit: cover; display: block; }
+    .slide-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(10,22,40,0.85)); padding: 2rem 5rem 1.5rem; color: var(--white); }
+    .slide-caption h4 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .slide-caption p { font-size: 0.9rem; color: rgba(255,255,255,0.7); font-weight: 300; }
+    .slide-placeholder { width: 100%; height: 500px; background: linear-gradient(135deg, var(--navy2), #1a3a6b); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; }
+    .slide-placeholder-icon { font-size: 5rem; opacity: 0.35; }
+    .slide-placeholder-text { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+
+    .css-slider-nav { display: flex; justify-content: center; gap: 8px; margin-top: 1.25rem; padding-bottom: 0.5rem; }
+    /* default dots: visible on white/light backgrounds */
+    .css-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: rgba(10,22,40,0.25); transition: background var(--transition), transform var(--transition); cursor: pointer; }
+    .css-dot:hover { background: var(--gold); transform: scale(1.3); }
+    /* events section has dark navy bg — dots should be light like the sports slider */
+    .events .css-dot { background: rgba(255,255,255,0.3); }
+    .events .css-dot:hover { background: var(--gold); }
+    .slider-hint { text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; margin-top: 0.5rem; font-weight: 300; }
+    .activities .slider-hint, .activities ~ div .slider-hint { color: rgba(10,22,40,0.35); }
+
+    /* EVENTS section */
+    .events { padding: 6rem 0; background: var(--navy); }
+
+    /* ACTIVITIES */
+    .activities { padding: 6rem 0; background: var(--white); }
+    .activities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+    .act-card { border-radius: 16px; overflow: hidden; background: var(--navy2); box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition); }
+    .act-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .act-card-img { height: 180px; background: linear-gradient(135deg, #1a3a6b, #0d2240); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; transition: transform var(--transition); overflow: hidden; }
+    .act-card:hover .act-card-img { transform: scale(1.05); }
+    .act-card-body { padding: 1.25rem; }
+    .act-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+    .act-card-body p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; font-weight: 300; }
+
+    /* PROGRAMS */
+    .programs { padding: 6rem 0; background: var(--off); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    thead { background: var(--navy); color: var(--white); }
+    thead th { padding: 1rem 1.25rem; text-align: left; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    thead th:first-child { border-radius: var(--radius) 0 0 0; }
+    thead th:last-child  { border-radius: 0 var(--radius) 0 0; }
+    tbody tr { border-bottom: 1px solid var(--light); transition: background var(--transition); }
+    tbody tr:hover { background: #f0ede8; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 1rem 1.25rem; color: var(--navy); font-weight: 300; }
+    tbody td:first-child { font-weight: 500; }
+
+    /* CAMPUS LIFE */
+    .life { padding: 6rem 0; background: var(--white); }
+    .life-inner { display: flex; gap: 4rem; align-items: flex-start; }
+    .life-text { flex: 1; }
+    .life-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; margin: 0.5rem 0 1rem; line-height: 1.2; }
+    .life-text p { color: var(--gray); font-size: 1rem; line-height: 1.75; font-weight: 300; margin-bottom: 1.5rem; }
+    .life-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .life-list li { font-size: 0.95rem; color: var(--navy); font-weight: 400; padding: 0.5rem 0; border-bottom: 1px solid var(--light); }
+    .life-map { flex: 1; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .life-map iframe { display: block; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 6rem 0; background: var(--navy); }
+    .testi-grid { display: flex; gap: 1.5rem; }
+    .testi-card { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 2rem; transition: transform var(--transition), background var(--transition); }
+    .testi-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.08); }
+    .testi-card p { color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.8; font-weight: 300; font-style: italic; margin-bottom: 1.5rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+    .testi-author strong { display: block; color: var(--white); font-size: 0.9rem; font-weight: 500; }
+    .testi-author span  { display: block; color: rgba(255,255,255,0.45); font-size: 0.78rem; }
+
+    /* APPLY */
+    .apply { padding: 6rem 0; background: var(--off); }
+    .apply-inner { display: flex; gap: 5rem; align-items: flex-start; }
+    .apply-text { flex: 1; position: sticky; top: 88px; }
+    .apply-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; margin: 0.5rem 0 1rem; line-height: 1.2; }
+    .apply-text p { color: var(--gray); font-size: 1rem; line-height: 1.75; font-weight: 300; margin-bottom: 1.75rem; }
+    .apply-bullets { display: flex; flex-direction: column; gap: 0.6rem; }
+    .apply-bullets div { font-size: 0.95rem; color: var(--navy); font-weight: 400; }
+    .apply-form { flex: 1.2; background: var(--white); border-radius: 16px; padding: 2.5rem; box-shadow: var(--shadow-lg); border: 1px solid var(--light); }
+    .form-row { display: flex; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; flex: 1; }
+    .form-group label { font-size: 0.85rem; font-weight: 500; color: var(--navy); letter-spacing: 0.02em; }
+    .form-group input, .form-group select, .form-group textarea { padding: 0.75rem 1rem; border: 1.5px solid var(--light); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--navy); background: var(--white); transition: border-color var(--transition), box-shadow var(--transition); outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #b0b7c3; }
+    .form-group textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .radio-label, .check-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--navy); cursor: pointer; font-weight: 400; }
+    .radio-label input, .check-label input { accent-color: var(--gold); width: auto; padding: 0; border: none; box-shadow: none; }
+    .btn-submit { width: 100%; padding: 1rem; background: var(--navy); color: var(--white); border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); margin-top: 0.5rem; }
+    .btn-submit:hover { background: #1a3a6b; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,22,40,0.25); }
+
+    /* FOOTER */
+    .footer { background: var(--navy); padding: 4rem 0 2rem; color: rgba(255,255,255,0.7); }
+    .footer-inner { display: flex; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+    .footer-brand .logo { margin-bottom: 0.75rem; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.5); font-weight: 300; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links strong { color: var(--white); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .footer-links a { font-size: 0.9rem; color: rgba(255,255,255,0.55); font-weight: 300; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-social { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-social strong { color: var(--white); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+    .socials { display: flex; gap: 0.5rem; }
+    .social-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.65); transition: border-color var(--transition), color var(--transition), background var(--transition); }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+    .footer-bottom { padding-top: 1.5rem; text-align: center; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); font-weight: 300; }
+
+    /* WHY KIU extra info */
+    .why-extra { margin-top: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .why-extra-card { background: var(--white); border-radius: 16px; padding: 2rem 2.25rem; border: 1px solid var(--light); box-shadow: var(--shadow); }
+    .why-extra-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--navy); }
+    .why-extra-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.75; font-weight: 300; }
+    .why-extra-card .badge { display: inline-block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); padding: 0.25rem 0.75rem; border-radius: 100px; margin-bottom: 0.75rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .hero { flex-direction: column; padding: 100px 1.5rem 3rem; text-align: center; }
+      .hero-ctas { justify-content: center; }
+      .hero-stats { justify-content: center; flex-wrap: wrap; gap: 1.5rem; }
+      .hero-visual { width: 100%; }
+      .hero-visual img { height: 260px; }
+      .cards-grid { flex-direction: column; }
+      .card { flex: 1 1 100%; }
+      .why-extra { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px; }
+      .gallery-item.large, .gallery-item.wide { grid-row: auto; grid-column: auto; }
+      .css-slide img, .slide-placeholder { height: 260px; }
+      .activities-grid { grid-template-columns: 1fr 1fr; }
+      .life-inner { flex-direction: column; gap: 2rem; }
+      .testi-grid { flex-direction: column; }
+      .apply-inner { flex-direction: column; gap: 2rem; }
+      .apply-text { position: static; }
+      .apply-form { padding: 1.5rem; }
+      .form-row { flex-direction: column; }
+      .footer-inner { flex-direction: column; gap: 2rem; }
+      .container { padding: 0 1.25rem; }
+      .slide-caption { padding: 1.5rem 4rem 1rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.5rem; }
+      .activities-grid { grid-template-columns: 1fr; }
+    }
+
+    /* slider radio-hack: track movement */
+    #ev1:checked ~ div .css-slides { transform: translateX(0%); }
+    #ev2:checked ~ div .css-slides { transform: translateX(-100%); }
+    #ev3:checked ~ div .css-slides { transform: translateX(-200%); }
+    #ev4:checked ~ div .css-slides { transform: translateX(-300%); }
+
+    #sp1:checked ~ div .css-slides { transform: translateX(0%); }
+    #sp2:checked ~ div .css-slides { transform: translateX(-100%); }
+    #sp3:checked ~ div .css-slides { transform: translateX(-200%); }
+
+    /* active dot highlight */
+    #ev1:checked ~ div .dot-1, #ev2:checked ~ div .dot-2,
+    #ev3:checked ~ div .dot-3, #ev4:checked ~ div .dot-4,
+    #sp1:checked ~ div .dot-1, #sp2:checked ~ div .dot-2,
+    #sp3:checked ~ div .dot-3 { background: var(--gold); transform: scale(1.4); }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">KIU</div>
+      <nav class="nav-links">
+        <a href="#why">Why KIU</a>
+        <a href="#events">Events</a>
+        <a href="#activities">Campus Life</a>
+        <a href="#programs">Programs</a>
+        <a href="#testimonials">Students</a>
+        <a href="#apply" class="btn-nav">Apply Now</a>
+      </nav>
+      <div class="burger"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="hero-wrap">
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-tag">Kutaisi International University</span>
+          <h1 class="hero-title">Shape the<br><em>Future</em><br>You Deserve</h1>
+          <p class="hero-sub">World-class education in the heart of Georgia. English-taught programs, international faculty, and a campus built for innovation.</p>
+          <div class="hero-ctas">
+            <a href="#apply" class="btn-primary">Apply for 2025</a>
+            <a href="#why" class="btn-ghost">Learn More</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>3,000+</strong><span>Students</span></div>
+            <div class="stat"><strong>40+</strong><span>Countries</span></div>
+            <div class="stat"><strong>100%</strong><span>English</span></div>
+            <div class="stat"><strong>2019</strong><span>Founded</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="656508455_18073670618188638_3566452018782056317_n.jpg" alt="KIU Campus">
+        </div>
+      </section>
+    </div>
+
+    <!-- WHY KIU -->
+    <section class="why" id="why">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Why Choose Us</span>
+          <h2>More Than a Degree</h2>
+          <p>KIU gives you the tools, network, and mindset to compete globally.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="card"><div class="card-icon">🌍</div><h3>International Environment</h3><p>Study alongside peers from 40+ countries. Build a global network from day one.</p></article>
+          <article class="card"><div class="card-icon">🎓</div><h3>English-Taught Programs</h3><p>All courses delivered in English, preparing you for careers anywhere in the world.</p></article>
+          <article class="card"><div class="card-icon">🏛️</div><h3>Modern Campus</h3><p>State-of-the-art facilities, labs, and collaborative spaces designed for 21st-century learning.</p></article>
+          <article class="card"><div class="card-icon">💼</div><h3>Career Support</h3><p>Dedicated career center, internship placements, and strong alumni connections worldwide.</p></article>
+          <article class="card"><div class="card-icon">🔬</div><h3>Research Focus</h3><p>Engage in real research projects with international faculty from your first year.</p></article>
+          <article class="card"><div class="card-icon">💰</div><h3>Affordable Tuition</h3><p>World-class education at a fraction of Western European or US university costs. Starting from just 2,250 GEL per year.</p></article>
+        </div>
+
+        <div class="why-extra">
+          <div class="why-extra-card">
+            <span class="badge">Location</span>
+            <h3>Kutaisi — Georgia's Second City</h3>
+            <p>KIU sits in the heart of Kutaisi, one of Georgia's most vibrant and historic cities. With affordable living costs, a growing tech scene and easy access to Tbilisi and the mountains, it's an ideal place to spend your student years. The city is safe, welcoming and full of culture.</p>
+          </div>
+          <div class="why-extra-card">
+            <span class="badge">Accreditation</span>
+            <h3>Internationally Recognised Degrees</h3>
+            <p>KIU is fully accredited by the National Centre for Educational Quality Enhancement of Georgia. Our degrees are recognised across Europe and internationally, giving graduates the freedom to pursue careers and further studies anywhere in the world. All programs are delivered entirely in English.</p>
+          </div>
+          <div class="why-extra-card">
+            <span class="badge">Student Life</span>
+            <h3>A Campus Built for You</h3>
+            <p>From the moment you arrive, KIU feels like home. There are cinema rooms, game rooms, chess clubs, a fully equipped gym, sports grounds and 50+ student clubs. Events happen every week — from hackathons to football championships to cultural nights. You won't be bored.</p>
+          </div>
+          <div class="why-extra-card">
+            <span class="badge">Community</span>
+            <h3>Small Enough to Know You</h3>
+            <p>With around 3,000 students, KIU is big enough to be exciting but small enough that professors actually know your name. Class sizes are kept intentionally small so you get real attention, real feedback and real relationships — not just a number in a lecture hall.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery">
+      <div class="gallery-item large">
+        <img src="1592998006730.jpeg" alt="KIU Library">
+      </div>
+      <div class="gallery-item">
+        <img src="1744127365179.jpeg" alt="KIU Events">
+      </div>
+      <div class="gallery-item">
+        <img src="625052077_18116220274613536_7573343054068400041_n.jpg" alt="KIU Labs">
+      </div>
+      <div class="gallery-item wide">
+        <img src="kutaisi5.jpeg" alt="KIU Graduation">
+      </div>
+    </section>
+
+    <!-- EVENTS SLIDER -->
+    <section class="events" id="events">
+      <input type="radio" name="events-slider" id="ev1" class="slider-radio" checked>
+      <input type="radio" name="events-slider" id="ev2" class="slider-radio">
+      <input type="radio" name="events-slider" id="ev3" class="slider-radio">
+      <input type="radio" name="events-slider" id="ev4" class="slider-radio">
+
+      <div class="container">
+        <div class="section-header light">
+          <span class="section-tag">Student Events</span>
+          <h2>Always Something Happening</h2>
+          <p>Private parties, cultural nights, celebrations and unforgettable memories on campus.</p>
+        </div>
+
+        <div class="css-slider">
+          <div class="slider-wrap">
+            <div class="css-slides">
+              <div class="css-slide">
+                <img src="kutaisi5.jpeg" alt="Graduation">
+                <div class="slide-caption"><h4>Annual Graduation Ceremony</h4><p>Celebrating the achievements of KIU's graduating class with families from around the world.</p></div>
+              </div>
+              <div class="css-slide">
+                <img src="652771003_17986809101791415_2260323602760388024_n.jpg" alt="Halloween">
+                <div class="slide-caption"><h4>Halloween Night 🎃</h4><p>KIU students go all out — costumes, decorations and unforgettable Halloween memories on campus.</p></div>
+              </div>
+              <div class="css-slide">
+                <img src="welcome.jpg" alt="Welcome Party">
+                <div class="slide-caption"><h4>Welcome Party 🎉</h4><p>Every new semester kicks off with KIU's legendary Welcome Party — where friendships are born.</p></div>
+              </div>
+              <div class="css-slide">
+                <img src="4b561075-2835-4baa-9e3a-1f159c0ead5b.jpeg" alt="Private Party">
+                <div class="slide-caption"><h4>Private Party 🎊</h4><p>End-of-semester celebrations and milestone moments — KIU parties are legendary among students.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="css-slider-nav">
+            <label for="ev1" class="css-dot dot-1"></label>
+            <label for="ev2" class="css-dot dot-2"></label>
+            <label for="ev3" class="css-dot dot-3"></label>
+            <label for="ev4" class="css-dot dot-4"></label>
+          </div>
+          <p class="slider-hint">Click the dots to browse slides</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="activities" id="activities">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Campus Life &amp; Events</span>
+          <h2>Life Beyond the Classroom</h2>
+          <p>KIU's campus is designed so you never want to leave — and that's a good thing.</p>
+        </div>
+
+        <div class="activities-grid">
+          <article class="act-card">
+            <div class="act-card-img" style="background-image:url('welcome.jpg');background-size:cover;background-position:center;"></div>
+            <div class="act-card-body"><h3>Welcome Party 🎉</h3><p>Every semester kicks off with KIU's legendary Welcome Party — where new friendships begin.</p></div>
+          </article>
+          <article class="act-card">
+            <div class="act-card-img" style="background-image:url('652771003_17986809101791415_2260323602760388024_n.jpg');background-size:cover;background-position:center;"></div>
+            <div class="act-card-body"><h3>Halloween 🎃</h3><p>Costumes, decorations and unforgettable moments — KIU students go all out for Halloween.</p></div>
+          </article>
+          <article class="act-card">
+            <div class="act-card-img" style="background-image:url('f3b65d72-f7fe-4710-bfe4-4e9f9a48bca7.jpeg');background-size:cover;background-position:center;"></div>
+            <div class="act-card-body"><h3>Private Party 🎊</h3><p>End-of-semester celebrations and milestone moments — KIU parties are legendary among students.</p></div>
+          </article>
+          <article class="act-card">
+            <div class="act-card-img" style="background-image:url('494723280_1052551337011169_6562680977323461341_n.jpg');background-size:cover;background-position:center;"></div>
+            <div class="act-card-body"><h3>Chess Club ♟️</h3><p>Weekly tournaments, training sessions and inter-university competitions for all skill levels.</p></div>
+          </article>
+          <article class="act-card">
+            <div class="act-card-img" style="background-image:url('468958724_607145498486386_9130902037008020312_n.jpg');background-size:cover;background-position:center;"></div>
+            <div class="act-card-body"><h3>Football Championship ⚽</h3><p>Faculty vs faculty, friends vs friends — the football league is honestly the best thing about this place. Everyone comes out to watch.</p></div>
+          </article>
+          <article class="act-card">
+            <div class="act-card-img" style="background-image:url('basketball.jpg');background-size:cover;background-position:center;"></div>
+            <div class="act-card-body"><h3>Basketball Tournament 🏀</h3><p>Fast-paced action on the court — KIU's basketball league draws big crowds every season.</p></div>
+          </article>
+        </div>
+
+        <div class="section-header" style="margin-top:3.5rem;">
+          <span class="section-tag">Sports &amp; Special Events</span>
+          <h2>Get in the Game</h2>
+          <p>Football, basketball, chess and hackathons — there's always something to join.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPORTS SLIDER -->
+    <div style="background: var(--white); padding-bottom: 6rem;">
+      <input type="radio" name="sports-slider" id="sp1" class="slider-radio" checked>
+      <input type="radio" name="sports-slider" id="sp2" class="slider-radio">
+      <input type="radio" name="sports-slider" id="sp3" class="slider-radio">
+
+      <div class="container">
+        <div class="css-slider">
+          <div class="slider-wrap">
+            <div class="css-slides">
+              <div class="css-slide">
+                <img src="468958724_607145498486386_9130902037008020312_n.jpg" alt="KIU Football">
+                <div class="slide-caption">
+                  <h4>Football Championship ⚽</h4>
+                  <p>The most hyped event on campus. Every faculty goes all in — training sessions, team kits and loud supporters on the sideline.</p>
+                </div>
+              </div>
+              <div class="css-slide">
+                <img src="basketball.jpg" alt="Basketball">
+                <div class="slide-caption"><h4>Basketball Tournament 🏀</h4><p>Fast-paced action on the court — KIU's basketball league draws big crowds every season.</p></div>
+              </div>
+              <div class="css-slide">
+                <img src="494723280_1052551337011169_6562680977323461341_n.jpg" alt="Chess">
+                <div class="slide-caption"><h4>Chess Club ♟️</h4><p>Weekly tournaments and inter-university competitions — strategy, focus and friendly rivalry.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="css-slider-nav">
+            <label for="sp1" class="css-dot dot-1"></label>
+            <label for="sp2" class="css-dot dot-2"></label>
+            <label for="sp3" class="css-dot dot-3"></label>
+          </div>
+          <p class="slider-hint">Click the dots to browse slides</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAMS -->
+    <section class="programs" id="programs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academic Programs</span>
+          <h2>Find Your Path</h2>
+          <p>Bachelor's programs across multiple schools — all at one affordable tuition.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Program</th><th>School</th><th>Duration</th><th>Language</th><th>Annual Fee</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Computer Science</td><td>Technology</td><td>4 years</td><td>English</td><td>2,250 GEL</td></tr>
+              <tr><td>Management</td><td>Business</td><td>4 years</td><td>English</td><td>2,250 GEL</td></tr>
+              <tr><td>Mathematics</td><td>Technology</td><td>4 years</td><td>English</td><td>2,250 GEL</td></tr>
+              <tr><td>Law</td><td>Social Sciences</td><td>4 years</td><td>English / Georgian</td><td>2,250 GEL</td></tr>
+              <tr><td>Medicine</td><td>Health Sciences</td><td>6 years</td><td>English</td><td>2,250 GEL</td></tr>
+              <tr><td>Design</td><td>Arts &amp; Design</td><td>3 years</td><td>English</td><td>2,250 GEL</td></tr>
+              <tr><td>Psychology</td><td>Social Sciences</td><td>3 years</td><td>English</td><td>2,250 GEL</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPUS LIFE + MAP -->
+    <section class="life" id="life">
+      <div class="container">
+        <div class="life-inner">
+          <div class="life-text">
+            <span class="section-tag">Campus Life</span>
+            <h2>More Than Just Classes</h2>
+            <p>KIU is a living, breathing community. Join 50+ student clubs, attend international conferences, compete in hackathons, and explore everything Kutaisi has to offer.</p>
+            <ul class="life-list">
+              <li>🎭 Arts &amp; Culture Club</li>
+              <li>🤖 Robotics &amp; AI Society</li>
+              <li>⚽ Sports Teams &amp; Tournaments</li>
+              <li>🌱 Sustainability Initiative</li>
+              <li>🎤 TEDx KIU Student Chapter</li>
+              <li>💻 Coding Bootcamps &amp; Hackathons</li>
+            </ul>
+          </div>
+          <div class="life-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11900.0!2d42.7!3d42.27!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDE2JzEyLjAiTiA0MsKwNDInMDAuMCJF!5e0!3m2!1sen!2sge!4v1234567890" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" title="KIU Campus Location"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-header light">
+          <span class="section-tag">Student Stories</span>
+          <h2>Hear From Our Students</h2>
+        </div>
+        <div class="testi-grid">
+          <article class="testi-card">
+            <p>"Choosing KIU was the best decision of my life. The faculty is world-class and the international atmosphere pushed me to grow in ways I never expected."</p>
+            <div class="testi-author"><div class="avatar">AS</div><div><strong>Ana S.</strong><span>CS, Year 3 — Georgia</span></div></div>
+          </article>
+          <article class="testi-card">
+            <p>"Studying at KIU exceeded all my expectations. The practical skills I gained here, combined with the friendly and supportive environment, helped me grow both as a person and as a professional."</p>
+            <div class="testi-author"><div class="avatar">NG</div><div><strong>Nino G.</strong><span>Management, Year 2 — Georgia</span></div></div>
+          </article>
+          <article class="testi-card">
+            <p>"The medical program here is incredibly well-structured. From my very first year, I've been exposed to clinical thinking and practical training that most students only see later."</p>
+            <div class="testi-author"><div class="avatar">ML</div><div><strong>Maria L.</strong><span>Medicine, Year 1 — Ukraine</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLY FORM -->
+    <section class="apply" id="apply">
+      <div class="container">
+        <div class="apply-inner">
+          <div class="apply-text">
+            <span class="section-tag">Applications Open</span>
+            <h2>Ready to Join KIU?</h2>
+            <p>Fill out the form and our admissions team will contact you within 48 hours.</p>
+            <div class="apply-bullets">
+              <div>✓ No application fee</div>
+              <div>✓ Rolling admissions</div>
+              <div>✓ Scholarships available</div>
+              <div>✓ Response within 48h</div>
+            </div>
+          </div>
+          <form class="apply-form" action="#" method="post">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Doe" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="program">Desired Program</label>
+              <select id="program" name="program">
+                <option value="">Select a program...</option>
+                <option>Computer Science</option><option>Management</option>
+                <option>Mathematics</option><option>Law</option>
+                <option>Medicine</option><option>Design</option><option>Psychology</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>I am interested in</label>
+              <div class="check-group">
+                <label class="check-label"><input type="checkbox" name="interest" value="scholarship" /> Scholarships</label>
+                <label class="check-label"><input type="checkbox" name="interest" value="dorm" /> Dormitory</label>
+                <label class="check-label"><input type="checkbox" name="interest" value="exchange" /> Exchange Programs</label>
+                <label class="check-label"><input type="checkbox" name="interest" value="sports" /> Sports</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="motivation">Motivation Letter</label>
+              <textarea id="motivation" name="motivation" rows="4" placeholder="Tell us why you want to study at KIU..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Submit Application →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo">KIU</div>
+          <p>Kutaisi International University<br>Kutaisi, Georgia</p>
+        </div>
+        <div class="footer-links">
+          <strong>Quick Links</strong>
+          <a href="#why">Why KIU</a>
+          <a href="#programs">Programs</a>
+          <a href="#activities">Campus Life</a>
+          <a href="#apply">Apply</a>
+        </div>
+        <div class="footer-links">
+          <strong>Contact</strong>
+          <a href="mailto:admissions@kiu.edu.ge">admissions@kiu.edu.ge</a>
+          <a href="tel:+995431230000">+995 431 230 000</a>
+          <a href="#life">Tskaltubo Road, Kutaisi</a>
+        </div>
+        <div class="footer-social">
+          <strong>Follow Us</strong>
+          <div class="socials">
+            <a href="https://www.facebook.com/KutaisiInternationalUniversity" target="_blank" class="social-btn">FB</a>
+            <a href="https://www.instagram.com/kiu.edu.ge/" target="_blank" class="social-btn">IN</a>
+            <a href="https://ge.linkedin.com/school/kiueduge/?trk=public_post_feed-actor-image" target="_blank" class="social-btn">LI</a>
+            <a href="https://www.youtube.com/@KutaisiInternationalUniversity" target="_blank" class="social-btn">YT</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Kutaisi International University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
